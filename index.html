@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER CHAOS</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #030407;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: monospace;
+  color: #00ff99;
+}
+
+/* BACKGROUND TERMINAL */
+.terminal {
+  position: fixed;
+  inset: 0;
+  padding: 15px;
+  color: #00ff66;
+  opacity: 0.22;
+  font-size: 12px;
+  line-height: 2;
+  overflow: hidden;
+  word-break: break-all;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ERROR GLITCH */
+.error-bg {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  color: red;
+  font-weight: bold;
+  font-size: 25px;
+  opacity: 0.18;
+  text-shadow: 0 0 15px red;
+  animation: glitch 0.15s infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(4px,-3px); }
+  50% { transform: translate(-4px,3px); }
+  75% { transform: translate(3px,2px); }
+  100% { transform: translate(0); }
+}
+
+/* RGB SCREEN */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,0.08) 4px
+  );
+  z-index: 3;
+  pointer-events: none;
+  animation: screen 0.2s infinite;
+}
+
+@keyframes screen {
+  50% { opacity: 0.3; }
+}
+
+/* CARD */
+.card {
+  position: relative;
+  z-index: 5;
+  width: 90%;
+  max-width: 390px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #07110f;
+  border: 1px solid #00ff99;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #00ff9966;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 18px;
+  text-shadow: 0 0 12px #00ff99;
+}
+
+.subtitle {
+  color: #8affc9;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+.percent {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 18px;
+  text-shadow: 0 0 15px #00ff99;
+}
+
+.progress {
+  width: 100%;
+  height: 12px;
+  background: #10251e;
+  border: 1px solid #00ff99;
+  overflow: hidden;
+}
+
+.bar {
+  width: 0%;
+  height: 100%;
+  background: #00ff99;
+  box-shadow: 0 0 15px #00ff99;
+}
+
+.status {
+  margin-top: 15px;
+  font-size: 11px;
+  animation: blink 1s infinite;
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 12px;
+  color: #8affc9;
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal" id="terminal"></div>
+
+<div class="error-bg">
+  <div>⚠ SYSTEM FAILURE ⚠</div>
+  <div>ERROR 404</div>
+  <div>DEVICE MALFUNCTION</div>
+  <div>ACCESS DENIED</div>
+</div>
+
+<div class="card">
+
+  <h1>lagi loading</h1>
+
+  <p class="subtitle">
+    tunggu sebentar sabar lah
+  </p>
+
+  <div class="percent" id="percent">0%</div>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <p class="status" id="status">
+    SYSTEM LOADING...
+  </p>
+
+  <p class="footer">
+    ya hahahah lu kepencet 😹🗿
+  </p>
+
+</div>
+
+<script>
+let progress = 0;
+
+const percent = document.getElementById("percent");
+const bar = document.getElementById("bar");
+const status = document.getElementById("status");
+const terminal = document.getElementById("terminal");
+
+const messages = [
+  "> INITIALIZING SYSTEM...",
+  "> CONNECTING SERVER...",
+  "> WARNING: UNKNOWN ERROR",
+  "> SCANNING DEVICE...",
+  "> ACCESS DENIED",
+  "> SYSTEM FAILURE",
+  "> LOADING DATA...",
+  "> CHECKING MEMORY..."
+];
+
+// Terminal berjalan
+setInterval(() => {
+  let line = messages[
+    Math.floor(Math.random() * messages.length)
+  ];
+
+  terminal.innerHTML += line + "<br>";
+
+  if (terminal.innerHTML.length > 2500) {
+    terminal.innerHTML = terminal.innerHTML.slice(-1200);
+  }
+}, 100);
+
+// Loading 3 detik
+const loading = setInterval(() => {
+  progress++;
+
+  percent.textContent = progress + "%";
+  bar.style.width = progress + "%";
+
+  if (progress >= 100) {
+    clearInterval(loading);
+    status.textContent = "SYSTEM COMPLETE ✓";
+  }
+}, 20);
+
+</script>
+
+</body>
+</html>
