@@ -148,10 +148,85 @@ h1 {
 @keyframes blink {
   50% { opacity: 0.2; }
 }
+ 
+/* WHITE FLASH GLITCH */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: white;
+  opacity: 0;
+  animation: whiteFlash 2.5s infinite;
+}
+
+@keyframes whiteFlash {
+  0%, 75%, 78%, 100% {
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.65;
+  }
+  77% {
+    opacity: 0.05;
+  }
+}
+
+/* RGB GLITCH */
+.rgb-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: rgbFlash 1.8s infinite;
+}
+
+@keyframes rgbFlash {
+  0%, 90%, 100% {
+    background: transparent;
+  }
+  92% {
+    background: rgba(255,0,0,0.2);
+  }
+  94% {
+    background: rgba(0,100,255,0.2);
+  }
+  96% {
+    background: rgba(255,255,255,0.15);
+  }
+}
+
+/* STATIC NOISE */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.15;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(255,255,255,0.5) 1px,
+      transparent 2px
+    );
+  animation: noiseMove 0.12s infinite;
+}
+
+@keyframes noiseMove {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+  100% { transform: translateY(-2px); }
+}
+
 </style>
 </head>
 
 <body>
+
+ <div class="flash"></div>
+<div class="rgb-flash"></div>
+<div class="noise"></div>
 
 <div class="terminal" id="terminal"></div>
 
